@@ -41,8 +41,8 @@ def invoice_total(lines):
     """Return subtotal, discount, GST and total."""
     subtotal = 0
 
-    for i in range(1, len(lines)):
-        subtotal += lines[i]["amount"]
+    for line in lines:
+        subtotal += line["amount"]
 
     discount = subtotal * discount_percent(subtotal) // 100
     taxable = subtotal - discount

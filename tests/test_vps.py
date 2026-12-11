@@ -45,3 +45,14 @@ def test_add_line_does_not_share_list_between_calls():
     assert len(first) == 1
     assert len(second) == 1
     assert second[0]["description"] == "Parcel VPS1002"
+
+def test_invoice_total_includes_first_line():
+    result = billing.invoice_total([
+        {"amount": 3000},
+        {"amount": 2500},
+    ])
+
+    assert result["subtotal"] == 5500
+    assert result["discount"] == 275
+    assert result["gst"] == 940
+    assert result["total"] == 6165
