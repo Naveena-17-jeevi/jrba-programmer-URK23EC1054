@@ -28,8 +28,11 @@ def discount_percent(subtotal):
     return 0
 
 
-def add_line(description, amount, lines=[]):
+def add_line(description, amount, lines=None):
     """Add an invoice line and return the list."""
+    if lines is None:
+        lines = []
+
     lines.append({"description": description, "amount": amount})
     return lines
 

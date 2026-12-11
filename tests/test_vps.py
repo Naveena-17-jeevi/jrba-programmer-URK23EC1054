@@ -37,3 +37,11 @@ def test_discount_thresholds():
     assert billing.discount_percent(5000) == 5
     assert billing.discount_percent(19999) == 5
     assert billing.discount_percent(20000) == 10
+
+def test_add_line_does_not_share_list_between_calls():
+    first = billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+
+    assert len(first) == 1
+    assert len(second) == 1
+    assert second[0]["description"] == "Parcel VPS1002"
