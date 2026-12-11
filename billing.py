@@ -21,9 +21,9 @@ def parse_amount(text):
 
 def discount_percent(subtotal):
     """Return the discount percentage based on subtotal."""
-    if subtotal > 20000:
+    if subtotal >= 20000:
         return 10
-    elif subtotal > 5000:
+    elif subtotal >= 5000:
         return 5
     return 0
 

@@ -31,3 +31,9 @@ def test_chargeable_weight_uses_volumetric_when_higher():
 
 def test_parse_amount_with_commas():
     assert billing.parse_amount("Rs 1,250") == 1250
+
+def test_discount_thresholds():
+    assert billing.discount_percent(4999) == 0
+    assert billing.discount_percent(5000) == 5
+    assert billing.discount_percent(19999) == 5
+    assert billing.discount_percent(20000) == 10
